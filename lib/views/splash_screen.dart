@@ -1,4 +1,6 @@
+import 'package:daftari_app_project/views/dashbord/dashboard_screen.dart';
 import 'package:flutter/material.dart';
+
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -16,32 +18,41 @@ class _SplashScreenState extends State<SplashScreen> {
     super.initState();
     _startLoadingSequence();
   }
-
-  void _startLoadingSequence() async {
-    await Future.delayed(const Duration(milliseconds: 700));
-    if (mounted) {
-      setState(() {
-        _progressWidth = 0.45;
-        _statusText = 'جاري فحص الاتصال المشفر...';
-      });
-    }
-
-    await Future.delayed(const Duration(milliseconds: 700));
-    if (mounted) {
-      setState(() {
-        _progressWidth = 0.78;
-        _statusText = 'مزامنة قيود الدفتر والسجلات...';
-      });
-    }
-
-    await Future.delayed(const Duration(milliseconds: 700));
-    if (mounted) {
-      setState(() {
-        _progressWidth = 1.0;
-        _statusText = 'جاهز! مرحباً بك في متجرك';
-      });
-    }
+void _startLoadingSequence() async {
+  await Future.delayed(const Duration(milliseconds: 700));
+  if (mounted) {
+    setState(() {
+      _progressWidth = 0.45;
+      _statusText = 'جاري فحص الاتصال المشفر...';
+    });
   }
+
+  await Future.delayed(const Duration(milliseconds: 700));
+  if (mounted) {
+    setState(() {
+      _progressWidth = 0.78;
+      _statusText = 'مزامنة قيود الدفتر والسجلات...';
+    });
+  }
+
+  await Future.delayed(const Duration(milliseconds: 700));
+  if (mounted) {
+    setState(() {
+      _progressWidth = 1.0;
+      _statusText = 'جاهز! مرحباً بك في متجرك';
+    });
+  }
+
+  // ننتظر شوي عشان المستخدم يشوف "جاهز!"، بعدها ننتقل
+  await Future.delayed(const Duration(milliseconds: 900));
+
+  if (mounted) {
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => const DashboardScreen()),
+    );
+  }
+}
 
   @override
   Widget build(BuildContext context) {
