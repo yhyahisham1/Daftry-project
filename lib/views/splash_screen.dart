@@ -1,4 +1,5 @@
 import 'package:daftari_app_project/views/dashbord/dashboard_screen.dart';
+import 'package:daftari_app_project/views/signup_screen.dart';
 import 'package:flutter/material.dart';
 
 
@@ -49,7 +50,7 @@ void _startLoadingSequence() async {
   if (mounted) {
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(builder: (context) => const DashboardScreen()),
+      MaterialPageRoute(builder: (context) => const SignupScreen()),
     );
   }
 }
