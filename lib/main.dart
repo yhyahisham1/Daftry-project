@@ -13,7 +13,6 @@ void main() {
 class DaftariApp extends StatelessWidget {
   const DaftariApp({super.key});
 
-  // تعريف الألوان الأساسية هون عشان نستخدمها بكل المشروع
   static const Color primary = Color(0xFF003527);
   static const Color primaryContainer = Color(0xFF064E3B);
   static const Color secondary = Color(0xFF006C4A);
