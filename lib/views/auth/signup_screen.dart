@@ -1,27 +1,6 @@
-import 'package:daftari_app_project/views/dashbord/dashboard_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
-class AppColors {
-  static const surface = Color(0xFFEDFDF3);
-  static const surfaceLow = Color(0xFFE7F7EE);
-  static const surfaceContainer = Color(0xFFE2F2E8);
-  static const surfaceHigh = Color(0xFFDCECE2);
-  static const surfaceHighest = Color(0xFFD6E6DD);
-  static const surfaceLowest = Color(0xFFFFFFFF);
-  static const primary = Color(0xFF003527);
-  static const primaryContainer = Color(0xFF064E3B);
-  static const onPrimaryContainer = Color(0xFF80BEA6);
-  static const secondary = Color(0xFF006C4A);
-  static const secondaryContainer = Color(0xFF82F5C1);
-  static const secondaryFixedDim = Color(0xFF68DBA9);
-  static const onSecondaryContainer = Color(0xFF00714E);
-  static const error = Color(0xFFBA1A1A);
-  static const onSurface = Color(0xFF111E19);
-  static const onSurfaceVariant = Color(0xFF404944);
-  static const outline = Color(0xFF707974);
-  static const outlineVariant = Color(0xFFBFC9C3);
-}
+import '../../core/constants/app_colors.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -52,14 +31,13 @@ class _SignupScreenState extends State<SignupScreen> {
     super.dispose();
   }
 
-  // ───────── Password strength ─────────
   ({int bars, Color color, String label}) get _strength {
     final len = _password.length;
     if (len == 0) {
       return (
         bars: 0,
         color: AppColors.surfaceHighest,
-        label: 'أدخل 6 أحرف على الأقل'
+        label: 'أدخل 6 أحرف على الأقل',
       );
     }
     if (len < 6) return (bars: 1, color: AppColors.error, label: 'ضعيفة جداً');
@@ -70,7 +48,7 @@ class _SignupScreenState extends State<SignupScreen> {
     return (
       bars: 4,
       color: AppColors.primaryContainer,
-      label: 'قوية وممتازة'
+      label: 'قوية وممتازة',
     );
   }
 
@@ -82,7 +60,6 @@ class _SignupScreenState extends State<SignupScreen> {
       );
       return;
     }
-    // TODO: أنشئ الحساب
     debugPrint('signup: ${_merchantCtrl.text} / ${_storeCtrl.text}');
   }
 
@@ -116,7 +93,6 @@ class _SignupScreenState extends State<SignupScreen> {
     );
   }
 
-  // ───────── App bar ─────────
   PreferredSizeWidget _appBar() {
     return AppBar(
       backgroundColor: AppColors.surface,
@@ -145,14 +121,16 @@ class _SignupScreenState extends State<SignupScreen> {
             color: AppColors.primaryContainer,
             shape: BoxShape.circle,
           ),
-          child: const Icon(Icons.store_outlined,
-              size: 18, color: AppColors.onPrimaryContainer),
+          child: const Icon(
+            Icons.store_outlined,
+            size: 18,
+            color: AppColors.onPrimaryContainer,
+          ),
         ),
       ],
     );
   }
 
-  // ───────── Header / value proposition ─────────
   Widget _header() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -198,7 +176,6 @@ class _SignupScreenState extends State<SignupScreen> {
     );
   }
 
-  // ───────── Google button + divider ─────────
   Widget _googleButton() {
     return Material(
       color: AppColors.surfaceLowest,
@@ -207,20 +184,18 @@ class _SignupScreenState extends State<SignupScreen> {
       shadowColor: Colors.black26,
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
-        onTap: () {
-          // TODO: Google sign-in
-        },
+        onTap: () {},
         child: Container(
           height: 52,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-                color: AppColors.outlineVariant.withOpacity(0.4)),
+              color: AppColors.outlineVariant.withValues(alpha: 0.4),
+            ),
           ),
           child: const Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // استبدلها بصورة شعار Google الرسمي (Image.asset) عند الإنتاج
               Text(
                 'G',
                 style: TextStyle(
@@ -248,7 +223,9 @@ class _SignupScreenState extends State<SignupScreen> {
   Widget _orDivider() {
     final line = Expanded(
       child: Container(
-          height: 1, color: AppColors.outlineVariant.withOpacity(0.4)),
+        height: 1,
+        color: AppColors.outlineVariant.withValues(alpha: 0.4),
+      ),
     );
     return Row(
       children: [
@@ -265,7 +242,6 @@ class _SignupScreenState extends State<SignupScreen> {
     );
   }
 
-  // ───────── Form ─────────
   Widget _form() {
     return Form(
       key: _formKey,
@@ -366,16 +342,21 @@ class _SignupScreenState extends State<SignupScreen> {
                     hintText: '5X XXX XXXX',
                     hintStyle: TextStyle(color: AppColors.outline),
                     border: InputBorder.none,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+                    contentPadding: EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 16,
+                    ),
                   ),
                   validator: _required('الرجاء إدخال رقم الهاتف'),
                 ),
               ),
               const Padding(
                 padding: EdgeInsets.only(left: 14, top: 16),
-                child: Icon(Icons.call_outlined,
-                    size: 20, color: AppColors.onSurfaceVariant),
+                child: Icon(
+                  Icons.call_outlined,
+                  size: 20,
+                  color: AppColors.onSurfaceVariant,
+                ),
               ),
             ],
           ),
@@ -404,12 +385,15 @@ class _SignupScreenState extends State<SignupScreen> {
             prefix: _icon(Icons.mail_outline),
             suffix: const Padding(
               padding: EdgeInsets.symmetric(horizontal: 14),
-              child: Icon(Icons.mark_email_read_outlined,
-                  size: 18, color: AppColors.secondary),
+              child: Icon(
+                Icons.mark_email_read_outlined,
+                size: 18,
+                color: AppColors.secondary,
+              ),
             ),
           ),
           validator: (v) {
-            if (v == null || v.trim().isEmpty) return null; // اختياري
+            if (v == null || v.trim().isEmpty) return null;
             return RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v.trim())
                 ? null
                 : 'بريد إلكتروني غير صالح';
@@ -474,12 +458,20 @@ class _SignupScreenState extends State<SignupScreen> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text('قوة الحماية',
-                style: TextStyle(
-                    fontSize: 11, color: AppColors.onSurfaceVariant)),
-            Text(s.label,
-                style: const TextStyle(
-                    fontSize: 11, color: AppColors.onSurfaceVariant)),
+            const Text(
+              'قوة الحماية',
+              style: TextStyle(
+                fontSize: 11,
+                color: AppColors.onSurfaceVariant,
+              ),
+            ),
+            Text(
+              s.label,
+              style: const TextStyle(
+                fontSize: 11,
+                color: AppColors.onSurfaceVariant,
+              ),
+            ),
           ],
         ),
       ],
@@ -488,37 +480,43 @@ class _SignupScreenState extends State<SignupScreen> {
 
   Widget _trustBadges() {
     Widget badge(IconData icon, String title, String sub) => Expanded(
-          child: Row(
-            children: [
-              Container(
-                width: 28,
-                height: 28,
-                decoration: BoxDecoration(
-                  color: AppColors.surfaceContainer,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Icon(icon, size: 18, color: AppColors.secondary),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title,
-                        style: const TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.onSurface)),
-                    Text(sub,
-                        style: const TextStyle(
-                            fontSize: 12,
-                            color: AppColors.onSurfaceVariant)),
-                  ],
-                ),
-              ),
-            ],
+      child: Row(
+        children: [
+          Container(
+            width: 28,
+            height: 28,
+            decoration: BoxDecoration(
+              color: AppColors.surfaceContainer,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Icon(icon, size: 18, color: AppColors.secondary),
           ),
-        );
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.onSurface,
+                  ),
+                ),
+                Text(
+                  sub,
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppColors.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
 
     return Container(
       padding: const EdgeInsets.all(8),
@@ -569,9 +567,10 @@ class _SignupScreenState extends State<SignupScreen> {
             child: Text.rich(
               TextSpan(
                 style: const TextStyle(
-                    fontSize: 12,
-                    height: 1.4,
-                    color: AppColors.onSurfaceVariant),
+                  fontSize: 12,
+                  height: 1.4,
+                  color: AppColors.onSurfaceVariant,
+                ),
                 children: const [
                   TextSpan(text: 'أوافق على '),
                   TextSpan(text: 'شروط الخدمة', style: linkStyle),
@@ -599,7 +598,7 @@ class _SignupScreenState extends State<SignupScreen> {
         borderRadius: BorderRadius.circular(999),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.15),
+            color: Colors.black.withValues(alpha: 0.15),
             blurRadius: 6,
             offset: const Offset(0, 3),
           ),
@@ -609,7 +608,7 @@ class _SignupScreenState extends State<SignupScreen> {
         color: Colors.transparent,
         child: InkWell(
           borderRadius: BorderRadius.circular(999),
-         onTap: _submit,
+          onTap: _submit,
           child: const Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -639,9 +638,7 @@ class _SignupScreenState extends State<SignupScreen> {
           style: TextStyle(fontSize: 14, color: AppColors.onSurfaceVariant),
         ),
         TextButton(
-          onPressed: () {
-            // TODO: انتقل لشاشة تسجيل الدخول
-          },
+          onPressed: () {},
           style: TextButton.styleFrom(
             foregroundColor: AppColors.secondary,
             padding: const EdgeInsets.symmetric(horizontal: 6),
@@ -649,9 +646,10 @@ class _SignupScreenState extends State<SignupScreen> {
           child: const Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text('تسجيل الدخول',
-                  style:
-                      TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+              Text(
+                'تسجيل الدخول',
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+              ),
               SizedBox(width: 2),
               Icon(Icons.arrow_back, size: 16),
             ],
@@ -661,25 +659,26 @@ class _SignupScreenState extends State<SignupScreen> {
     );
   }
 
-  // ───────── Helpers ─────────
-  static const _inputStyle =
-      TextStyle(fontSize: 14, color: AppColors.onSurface);
+  static const _inputStyle = TextStyle(
+    fontSize: 14,
+    color: AppColors.onSurface,
+  );
 
   List<BoxShadow> get _shadow => [
-        BoxShadow(
-          color: Colors.black.withOpacity(0.05),
-          blurRadius: 3,
-          offset: const Offset(0, 1),
-        ),
-      ];
+    BoxShadow(
+      color: Colors.black.withValues(alpha: 0.05),
+      blurRadius: 3,
+      offset: const Offset(0, 1),
+    ),
+  ];
 
   FormFieldValidator<String> _required(String msg) =>
       (v) => (v == null || v.trim().isEmpty) ? msg : null;
 
   Widget _icon(IconData icon) => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14),
-        child: Icon(icon, size: 20, color: AppColors.onSurfaceVariant),
-      );
+    padding: const EdgeInsets.symmetric(horizontal: 14),
+    child: Icon(icon, size: 20, color: AppColors.onSurfaceVariant),
+  );
 
   Widget _fieldLabel(String text, {String? hint}) {
     return Row(
@@ -694,9 +693,13 @@ class _SignupScreenState extends State<SignupScreen> {
           ),
         ),
         if (hint != null)
-          Text(hint,
-              style: const TextStyle(
-                  fontSize: 11, color: AppColors.onSurfaceVariant)),
+          Text(
+            hint,
+            style: const TextStyle(
+              fontSize: 11,
+              color: AppColors.onSurfaceVariant,
+            ),
+          ),
       ],
     );
   }
@@ -707,9 +710,13 @@ class _SignupScreenState extends State<SignupScreen> {
         const Icon(Icons.info_outline, size: 15, color: AppColors.secondary),
         const SizedBox(width: 4),
         Expanded(
-          child: Text(text,
-              style: const TextStyle(
-                  fontSize: 12, color: AppColors.onSurfaceVariant)),
+          child: Text(
+            text,
+            style: const TextStyle(
+              fontSize: 12,
+              color: AppColors.onSurfaceVariant,
+            ),
+          ),
         ),
       ],
     );
@@ -721,9 +728,9 @@ class _SignupScreenState extends State<SignupScreen> {
     Widget? suffix,
   }) {
     OutlineInputBorder border(Color c, double w) => OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: w == 0 ? BorderSide.none : BorderSide(color: c, width: w),
-        );
+      borderRadius: BorderRadius.circular(12),
+      borderSide: w == 0 ? BorderSide.none : BorderSide(color: c, width: w),
+    );
     return InputDecoration(
       hintText: hint,
       hintStyle: const TextStyle(color: AppColors.outline),
