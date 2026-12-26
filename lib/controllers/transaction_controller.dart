@@ -4,27 +4,27 @@ class TransactionController {
   final List<TransactionModel> transactions = [
     TransactionModel(
       id: '1',
-      title: 'Customer Payment',
+      title: 'دفعة عميل',
       amount: 250.0,
       date: DateTime(2026, 12, 26),
       type: 'Income',
-      status: 'Completed',
+      status: 'مكتملة',
     ),
     TransactionModel(
       id: '2',
-      title: 'Office Supplies',
+      title: 'مستلزمات مكتبية',
       amount: 80.0,
       date: DateTime(2026, 12, 25),
       type: 'Expense',
-      status: 'Completed',
+      status: 'مكتملة',
     ),
     TransactionModel(
       id: '3',
-      title: 'Invoice Payment',
+      title: 'دفعة فاتورة',
       amount: 150.0,
       date: DateTime(2026, 12, 24),
       type: 'Income',
-      status: 'Pending',
+      status: 'قيد الانتظار',
     ),
   ];
 

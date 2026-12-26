@@ -22,7 +22,7 @@ class _TransactionsHistoryState
     return Scaffold(
       backgroundColor: const Color(0xFFF5F7FA),
       appBar: AppBar(
-        title: const Text('Transactions History'),
+        title: const Text('سجل المعاملات'),
         backgroundColor: Colors.white,
         foregroundColor: Colors.black,
         elevation: 0,
@@ -33,7 +33,7 @@ class _TransactionsHistoryState
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              'Your Transactions',
+              'معاملاتك',
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
@@ -44,7 +44,7 @@ class _TransactionsHistoryState
               spacing: 8,
               children: ['All', 'Income', 'Expense']
                   .map((type) => ChoiceChip(
-                label: Text(type),
+                label: Text(type == 'All' ? 'الكل' : type == 'Income' ? 'الإيرادات' : 'المصروفات'),
                 selected: selectedType == type,
                 onSelected: (_) {
                   setState(() {
