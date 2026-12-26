@@ -24,7 +24,7 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
               children: [
                 _buildCustomerCard(),
                 const SizedBox(height: 14),
-                // باقي الأجزاء رح نضيفها بالخطوات الجاية
+                _buildBalanceCard(),
               ],
             ),
           ),
@@ -222,12 +222,24 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
                     icon: Icons.call,
                     bg: AppColors.surfaceLow,
                     color: AppColors.primary,
+                    onTap: () {
+                      // TODO: فتح الاتصال
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('جاري الاتصال...')),
+                      );
+                    },
                   ),
                   const SizedBox(width: 6),
                   _circleAction(
                     icon: Icons.chat,
                     bg: AppColors.secondaryContainer,
                     color: AppColors.secondary,
+                    onTap: () {
+                      // TODO: فتح واتساب
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('جاري فتح واتساب...')),
+                      );
+                    },
                   ),
                 ],
               ),
@@ -271,12 +283,266 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
     required IconData icon,
     required Color bg,
     required Color color,
+    required VoidCallback onTap,
+  }) {
+    return Material(
+      color: bg,
+      shape: const CircleBorder(),
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onTap,
+        child: SizedBox(
+          width: 36,
+          height: 36,
+          child: Icon(icon, size: 18, color: color),
+        ),
+      ),
+    );
+  }
+
+  // ───── Balance Card ─────
+  Widget _buildBalanceCard() {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceLowest,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primary.withValues(alpha: 0.04),
+            blurRadius: 12,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Row(
+                children: [
+                  Icon(
+                    Icons.account_balance_wallet,
+                    size: 17,
+                    color: AppColors.secondary,
+                  ),
+                  SizedBox(width: 6),
+                  Text(
+                    'الرصيد المتبقي المستحق',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                decoration: BoxDecoration(
+                  color: AppColors.errorContainer.withValues(alpha: 0.6),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Row(
+                  children: const [
+                    Icon(Icons.schedule, size: 12, color: AppColors.error),
+                    SizedBox(width: 4),
+                    Text(
+                      'مستحق السداد',
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.error,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            '1,420.00 ₪',
+            style: TextStyle(
+              fontSize: 28,
+              fontWeight: FontWeight.w700,
+              color: AppColors.primary,
+              letterSpacing: -0.5,
+            ),
+          ),
+          const SizedBox(height: 12),
+          const Divider(color: AppColors.surfaceContainer, height: 1),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: _miniStat(
+                  dotColor: AppColors.error,
+                  label: 'إجمالي الديون المسجلة',
+                  value: '2,240.00 ₪',
+                  valueColor: AppColors.error,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _miniStat(
+                  dotColor: AppColors.secondary,
+                  label: 'إجمالي المبالغ المدفوعة',
+                  value: '820.00 ₪',
+                  valueColor: AppColors.secondary,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              Expanded(
+                child: _actionButton(
+                  icon: Icons.add_circle_outline,
+                  label: '+ تسجيل دين جديد',
+                  bg: AppColors.errorContainer.withValues(alpha: 0.5),
+                  color: AppColors.error,
+                  onTap: () {
+                    // TODO: فتح شاشة تسجيل دين
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('تسجيل دين جديد...')),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _actionButton(
+                  icon: Icons.check_circle,
+                  label: '✓ قبض دفعة نقدية',
+                  bg: AppColors.secondaryContainer.withValues(alpha: 0.8),
+                  color: AppColors.secondary,
+                  onTap: () {
+                    // TODO: فتح شاشة قبض دفعة
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('قبض دفعة نقدية...')),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          const Divider(color: AppColors.surfaceContainer, height: 1),
+          const SizedBox(height: 10),
+          Center(
+            child: TextButton.icon(
+              onPressed: () {
+                // TODO: مشاركة PDF
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('جاري تجهيز PDF...')),
+                );
+              },
+              icon: const Icon(
+                Icons.picture_as_pdf,
+                size: 17,
+                color: AppColors.secondary,
+              ),
+              label: const Text(
+                'مشاركة كشف الحساب عبر واتساب (PDF)',
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.secondary,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _miniStat({
+    required Color dotColor,
+    required String label,
+    required String value,
+    required Color valueColor,
   }) {
     return Container(
-      width: 36,
-      height: 36,
-      decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
-      child: Icon(icon, size: 18, color: color),
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceLow.withValues(alpha: 0.5),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: AppColors.surfaceContainer.withValues(alpha: 0.6),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              CircleAvatar(radius: 3, backgroundColor: dotColor),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  label,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: AppColors.onSurfaceVariant,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            value,
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+              color: valueColor,
+            ),
+            textDirection: TextDirection.ltr,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _actionButton({
+    required IconData icon,
+    required String label,
+    required Color bg,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
+    return Material(
+      color: bg,
+      borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, size: 17, color: color),
+              const SizedBox(width: 6),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: color,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
