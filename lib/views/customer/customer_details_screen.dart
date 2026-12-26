@@ -9,6 +9,57 @@ class CustomerDetailsScreen extends StatefulWidget {
 }
 
 class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
+  // الفلتر الحالي: all / debts / payments
+  String _selectedFilter = 'all';
+
+  // بيانات المعاملات (Dummy Data)
+  final List<Map<String, dynamic>> _transactions = [
+    {
+      'type': 'payment',
+      'title': 'دفعة نقدية مستلمة',
+      'date': '18 أكتوبر 2024',
+      'time': '04:30 م',
+      'note': 'الرصيد بعد العملية: 1,420 ₪',
+      'amount': '+150.00 ₪',
+      'isPositive': true,
+      'tag': 'مستلم',
+      'icon': Icons.payments,
+    },
+    {
+      'type': 'debt',
+      'title': 'شراء 10 أكياس طحين ومواد تموينية',
+      'date': '14 أكتوبر 2024',
+      'time': '11:15 ص',
+      'note': 'فاتورة #1042',
+      'amount': '-420.00 ₪',
+      'isPositive': false,
+      'tag': 'دين جديد',
+      'icon': Icons.shopping_bag,
+    },
+    {
+      'type': 'payment',
+      'title': 'تحويل بنكي مستلم',
+      'date': '5 أكتوبر 2024',
+      'time': '01:10 م',
+      'note': 'مرجع: HBL-98124',
+      'amount': '+500.00 ₪',
+      'isPositive': true,
+      'tag': 'مستلم',
+      'icon': Icons.account_balance,
+    },
+    {
+      'type': 'debt',
+      'title': 'مشتريات شهرية بالآجل',
+      'date': '28 سبتمبر 2024',
+      'time': '08:45 م',
+      'note': 'حساب المؤونة الشهرية',
+      'amount': '-650.00 ₪',
+      'isPositive': false,
+      'tag': 'دين جديد',
+      'icon': Icons.receipt_long,
+    },
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Directionality(
@@ -25,10 +76,18 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
                 _buildCustomerCard(),
                 const SizedBox(height: 14),
                 _buildBalanceCard(),
+                const SizedBox(height: 20),
+                _buildTransactionsHeader(),
+                const SizedBox(height: 10),
+                _buildFilterChips(),
+                const SizedBox(height: 12),
+                _buildTransactionsList(),
               ],
             ),
           ),
         ),
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+        floatingActionButton: _buildFloatingBar(),
       ),
     );
   }
@@ -223,7 +282,6 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
                     bg: AppColors.surfaceLow,
                     color: AppColors.primary,
                     onTap: () {
-                      // TODO: فتح الاتصال
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(content: Text('جاري الاتصال...')),
                       );
@@ -235,7 +293,6 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
                     bg: AppColors.secondaryContainer,
                     color: AppColors.secondary,
                     onTap: () {
-                      // TODO: فتح واتساب
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(content: Text('جاري فتح واتساب...')),
                       );
@@ -406,7 +463,6 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
                   bg: AppColors.errorContainer.withValues(alpha: 0.5),
                   color: AppColors.error,
                   onTap: () {
-                    // TODO: فتح شاشة تسجيل دين
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(content: Text('تسجيل دين جديد...')),
                     );
@@ -421,7 +477,6 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
                   bg: AppColors.secondaryContainer.withValues(alpha: 0.8),
                   color: AppColors.secondary,
                   onTap: () {
-                    // TODO: فتح شاشة قبض دفعة
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(content: Text('قبض دفعة نقدية...')),
                     );
@@ -436,7 +491,6 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
           Center(
             child: TextButton.icon(
               onPressed: () {
-                // TODO: مشاركة PDF
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(content: Text('جاري تجهيز PDF...')),
                 );
@@ -542,6 +596,314 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  // ───── Transactions ─────
+  Widget _buildTransactionsHeader() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        const Text(
+          'سجل المعاملات السابقة',
+          style: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w700,
+            color: AppColors.onSurface,
+          ),
+        ),
+        Text(
+          'آخر 30 يوماً',
+          style: TextStyle(
+            fontSize: 11,
+            color: AppColors.onSurfaceVariant.withValues(alpha: 0.9),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildFilterChips() {
+    final debtsCount = _transactions.where((t) => t['type'] == 'debt').length;
+    final paymentsCount =
+        _transactions.where((t) => t['type'] == 'payment').length;
+
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          _filterChip(
+            label: 'الكل',
+            count: _transactions.length,
+            filterKey: 'all',
+          ),
+          const SizedBox(width: 8),
+          _filterChip(
+            label: 'ديون مشتريات',
+            count: debtsCount,
+            filterKey: 'debt',
+          ),
+          const SizedBox(width: 8),
+          _filterChip(
+            label: 'دفعات مستلمة',
+            count: paymentsCount,
+            filterKey: 'payment',
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _filterChip({
+    required String label,
+    required int count,
+    required String filterKey,
+  }) {
+    final isActive = _selectedFilter == filterKey;
+    return GestureDetector(
+      onTap: () => setState(() => _selectedFilter = filterKey),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          color: isActive ? AppColors.primary : AppColors.surfaceLowest,
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(
+            color: isActive
+                ? AppColors.primary
+                : AppColors.surfaceContainer,
+          ),
+        ),
+        child: Row(
+          children: [
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+                color: isActive ? AppColors.onPrimary : AppColors.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(width: 6),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+              decoration: BoxDecoration(
+                color: isActive
+                    ? AppColors.primaryContainer
+                    : AppColors.surfaceContainer,
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Text(
+                '$count',
+                style: TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w600,
+                  color: isActive
+                      ? AppColors.primaryFixed
+                      : AppColors.onSurfaceVariant,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTransactionsList() {
+    final filtered = _selectedFilter == 'all'
+        ? _transactions
+        : _transactions.where((t) => t['type'] == _selectedFilter).toList();
+
+    if (filtered.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 24),
+        child: Center(
+          child: Text(
+            'لا توجد معاملات',
+            style: TextStyle(
+              fontSize: 12,
+              color: AppColors.onSurfaceVariant.withValues(alpha: 0.8),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Column(
+      children: filtered
+          .map((t) => Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: _buildTransactionTile(t),
+              ))
+          .toList(),
+    );
+  }
+
+  Widget _buildTransactionTile(Map<String, dynamic> t) {
+    final isPositive = t['isPositive'] as bool;
+    final amountColor = isPositive ? AppColors.secondary : AppColors.error;
+    final iconBg = isPositive
+        ? AppColors.secondaryContainer.withValues(alpha: 0.6)
+        : AppColors.errorContainer.withValues(alpha: 0.6);
+    final iconColor = isPositive ? AppColors.secondary : AppColors.error;
+    final tagBg = isPositive
+        ? AppColors.secondaryContainer.withValues(alpha: 0.7)
+        : AppColors.errorContainer.withValues(alpha: 0.7);
+    final tagColor = isPositive
+        ? AppColors.onSecondaryContainer
+        : AppColors.error;
+
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceLowest,
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primary.withValues(alpha: 0.04),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(color: iconBg, shape: BoxShape.circle),
+            child: Icon(t['icon'] as IconData, size: 18, color: iconColor),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  t['title'] as String,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.onSurface,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  '${t['date']} • ${t['time']}',
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: AppColors.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  t['note'] as String,
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w500,
+                    color: isPositive
+                        ? AppColors.secondary
+                        : AppColors.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                t['amount'] as String,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: amountColor,
+                ),
+                textDirection: TextDirection.ltr,
+              ),
+              const SizedBox(height: 4),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                  vertical: 2,
+                ),
+                decoration: BoxDecoration(
+                  color: tagBg,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Text(
+                  t['tag'] as String,
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w600,
+                    color: tagColor,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ───── Floating Bar ─────
+  Widget _buildFloatingBar() {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceLowest.withValues(alpha: 0.95),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: AppColors.surfaceHigh),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primary.withValues(alpha: 0.08),
+            blurRadius: 20,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.flash_on, color: AppColors.secondary, size: 20),
+          const SizedBox(width: 8),
+          const Expanded(
+            child: Text(
+              'تسجيل سريع لدفعة أو دين إضافي',
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+                color: AppColors.onSurfaceVariant,
+              ),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          Material(
+            color: AppColors.secondaryContainer,
+            shape: const CircleBorder(),
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: () {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('إجراء سريع...')),
+                );
+              },
+              child: const SizedBox(
+                width: 32,
+                height: 32,
+                child: Icon(
+                  Icons.add,
+                  size: 18,
+                  color: AppColors.secondary,
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
